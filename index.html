@@ -2,17 +2,25 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<title>ريـتاج 💙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ريـتاج 💖</title>
 
 <style>
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
   background: url("background.jpg");
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
   color: white;
-  font-family: Arial;
+  font-family: 'Arial', sans-serif;
   overflow: hidden;
+  height: 100vh;
 }
 
 .page {
@@ -23,45 +31,72 @@ body {
   align-items: center;
   text-align: center;
   padding: 20px;
+  cursor: pointer;
+  animation: fadeIn 0.8s ease-in;
 }
 
-.active {
+.page.active {
   display: flex;
 }
 
-h1 { font-size: 50px; }
-p { font-size: 26px; line-height: 1.8; }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h1 { 
+  font-size: 60px; 
+  font-weight: bold;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+  margin-bottom: 30px;
+}
+
+p { 
+  font-size: 28px; 
+  line-height: 2;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.page-content {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 90%;
+}
+
 </style>
 </head>
 
 <body onclick="nextPage()">
 
-<audio autoplay loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
+<iframe width="0" height="0" src="https://www.youtube.com/embed/KEuLZ8_yCOk?autoplay=1&loop=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <!-- الصفحة 1 -->
 <div class="page active" id="page1">
-  <p>انتِ ريتاج؟ 💙</p>
+  <div class="page-content">
+    <p>انتِ ريتاج؟ 💖</p>
+  </div>
 </div>
 
 <!-- الصفحة 2 -->
 <div class="page" id="page2">
-  <div>
-    <p>هتحبي المفاجأة مني؟ 👀</p>
-    <p>يسسسسسسسسس اكييييددد 💕</p>
+  <div class="page-content">
+    <p>هتحبي المفاضأة مني؟ 👀</p>
+    <p style="margin-top: 20px; font-size: 32px;">يسسسسسسسسس اكييييددد 💕</p>
   </div>
 </div>
 
 <!-- الصفحة 3 -->
 <div class="page" id="page3">
-  <p>مبدئيًا... أنتِ أحلى مفاجأة بحياتي 💙<br>بس المفاجأة إلك 👀</p>
+  <div class="page-content">
+    <p>مبدئيًا... أنتِ أحلى مفاجأة بحياتي 💖<br><br>بس المفاجأة إلك 👀</p>
+  </div>
 </div>
 
 <!-- الصفحة 4 -->
 <div class="page" id="page4">
-  <div>
-    <h1>ريـتـاج 💙</h1>
+  <div class="page-content">
+    <h1>ريـتـاج 💖</h1>
     <p>
     يمكن غريب إني أكتب هيك وإحنا لسه مبارح متعرفين عبعض<br>
     بس حسّيت انك بتستاهلي كل خير وانك كتكوته واموره وفرفوشه 💕<br><br>
@@ -70,7 +105,7 @@ p { font-size: 26px; line-height: 1.8; }
     وعقبال 100 سنة مليانة فرح وضحك ونجاح<br>
     وبنفس الوقت… بالتوفيق إلك بالتوجيهي<br>
     إن شاء الله تجيبي أعلى العلامات وتفرحي حالك وأهلك<br>
-    لأنك بتستاهلي كل الخير والله 💙<br><br>
+    لأنك بتستاهلي كل الخير والله 💖<br><br>
 
     يمكن لسه ما بنعرف بعض كثير<br>
     بس واضح انها معرفة حلوة وتكون ايامنا مع بعض حلوة<br>
@@ -92,6 +127,13 @@ function nextPage() {
     document.getElementById("page" + current).classList.add("active");
   }
 }
+
+// للتنقل باستخدام keyboard أيضاً
+document.addEventListener("keydown", function(event) {
+  if (event.key === "ArrowRight" || event.key === " ") {
+    nextPage();
+  }
+});
 </script>
 
 </body>
