@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ريـتاج 💙</title>
+
+<style>
+body {
+  margin: 0;
+  background: url("background.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+}
+
+h1 { font-size: 50px; }
+p { font-size: 26px; line-height: 1.8; }
+</style>
+</head>
+
+<body onclick="nextPage()">
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- الصفحة 1 -->
+<div class="page active" id="page1">
+  <p>انتِ ريتاج؟ 💙</p>
+</div>
+
+<!-- الصفحة 2 -->
+<div class="page" id="page2">
+  <div>
+    <p>هتحبي المفاجأة مني؟ 👀</p>
+    <p>يسسسسسسسسس اكييييددد 💕</p>
+  </div>
+</div>
+
+<!-- الصفحة 3 -->
+<div class="page" id="page3">
+  <p>مبدئيًا... أنتِ أحلى مفاجأة بحياتي 💙<br>بس المفاجأة إلك 👀</p>
+</div>
+
+<!-- الصفحة 4 -->
+<div class="page" id="page4">
+  <div>
+    <h1>ريـتـاج 💙</h1>
+    <p>
+    يمكن غريب إني أكتب هيك وإحنا لسه مبارح متعرفين عبعض<br>
+    بس حسّيت انك بتستاهلي كل خير وانك كتكوته واموره وفرفوشه 💕<br><br>
+
+    كل عام وإنتي بألف خير 🎉<br>
+    وعقبال 100 سنة مليانة فرح وضحك ونجاح<br>
+    وبنفس الوقت… بالتوفيق إلك بالتوجيهي<br>
+    إن شاء الله تجيبي أعلى العلامات وتفرحي حالك وأهلك<br>
+    لأنك بتستاهلي كل الخير والله 💙<br><br>
+
+    يمكن لسه ما بنعرف بعض كثير<br>
+    بس واضح انها معرفة حلوة وتكون ايامنا مع بعض حلوة<br>
+    وإن شاء الله تكون هالبداية معرفة حلوة 🌸<br><br>
+
+    عيد ميلاد سعيد يا ريتاجووووو 🎂💕
+    </p>
+  </div>
+</div>
+
+<script>
+let current = 1;
+const total = 4;
+
+function nextPage() {
+  if (current < total) {
+    document.getElementById("page" + current).classList.remove("active");
+    current++;
+    document.getElementById("page" + current).classList.add("active");
+  }
+}
+</script>
+
+</body>
+</html>
